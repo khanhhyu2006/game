@@ -2,6 +2,7 @@ import { useMatchRoom } from '../../utils/useMatchRoom';
 import { MatchDepartureDialog } from '../../components/common/MatchDepartureDialog';
 import { useRematch } from '../../utils/useRematch';
 import { RematchButton, RematchDialog } from '../../components/common/RematchDialog';
+import { PostMatchChoiceHint } from '../../components/common/PostMatchChoiceHint';
 /**
  * @file index.tsx (caro)
  * @summary Màn hình thi đấu Cờ Caro (Gomoku / X-O)
@@ -943,6 +944,7 @@ export default function CaroGameScreen() {
               </Text>
             )}
 
+            {isOnlineMode && <PostMatchChoiceHint />}
             {eloDelta !== null && (
               <View style={styles.eloDeltaBadge}>
                 <Text style={styles.eloDeltaText}>
@@ -957,7 +959,7 @@ export default function CaroGameScreen() {
                 onPress={() => handleRestartGame()}
               >
                 <Ionicons name="play" size={18} color="#FFF" />
-                <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi ván mới' : 'Đấu Lại'}</Text>
+                <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi tiếp' : 'Đấu Lại'}</Text>
               </TouchableOpacity>
 
               {/* Nút Xem Phân Tích AI Coach */}
@@ -995,7 +997,7 @@ export default function CaroGameScreen() {
                 }}
               >
                 <Ionicons name="book-outline" size={18} color={theme.colors.text} />
-                <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>{isOnlineMode ? 'Rời phòng' : 'Đổi Chế Độ & Xem Luật'}</Text>
+                <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>{isOnlineMode ? 'Thoát trận' : 'Thoát về sảnh'}</Text>
               </TouchableOpacity>
             </View>
           </View>

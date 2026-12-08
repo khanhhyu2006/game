@@ -2,6 +2,7 @@ import { useMatchRoom } from '../../utils/useMatchRoom';
 import { MatchDepartureDialog } from '../../components/common/MatchDepartureDialog';
 import { useRematch } from '../../utils/useRematch';
 import { RematchButton, RematchDialog } from '../../components/common/RematchDialog';
+import { PostMatchChoiceHint } from '../../components/common/PostMatchChoiceHint';
 /**
  * @file index.tsx (oanquan)
  * @summary Màn hình thi đấu Ô Ăn Quan cổ truyền
@@ -760,6 +761,7 @@ export default function OAnQuanGameScreen() {
                 : 'Hai bên hòa sỏi cân bằng!'}
             </Text>
 
+            {isOnlineMode && <PostMatchChoiceHint />}
             {eloDelta !== null && (
               <View style={styles.eloDeltaBadge}>
                 <Text style={styles.eloDeltaText}>
@@ -772,7 +774,7 @@ export default function OAnQuanGameScreen() {
               style={[styles.modalPrimaryBtn, { backgroundColor: theme.colors.primary }]}
               onPress={() => handleRestartGame()}
             >
-              <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi ván mới' : 'Chơi Ván Khác'}</Text>
+              <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi tiếp' : 'Chơi Ván Khác'}</Text>
             </TouchableOpacity>
 
             {mode === 'pvp_local' && (
@@ -793,7 +795,7 @@ export default function OAnQuanGameScreen() {
                 else setShowLobby(true);
               }}
             >
-              <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>{isOnlineMode ? 'Rời phòng' : 'Đổi Chế Độ & Xem Luật'}</Text>
+              <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>{isOnlineMode ? 'Thoát trận' : 'Thoát về sảnh'}</Text>
             </TouchableOpacity>
           </View>
         </View>

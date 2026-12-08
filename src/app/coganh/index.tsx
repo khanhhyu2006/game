@@ -2,6 +2,7 @@ import { useMatchRoom } from '../../utils/useMatchRoom';
 import { MatchDepartureDialog } from '../../components/common/MatchDepartureDialog';
 import { useRematch } from '../../utils/useRematch';
 import { RematchButton, RematchDialog } from '../../components/common/RematchDialog';
+import { PostMatchChoiceHint } from '../../components/common/PostMatchChoiceHint';
 /**
  * @file index.tsx (coganh)
  * @summary Màn hình chính trò chơi Cờ Gánh Dân Gian Việt Nam
@@ -747,6 +748,7 @@ export default function CoGanhGameScreen() {
                 : 'Ván cờ kết thúc!'}
             </Text>
 
+            {isOnlineMode && <PostMatchChoiceHint />}
             {eloDelta !== null && (
               <View style={styles.eloDeltaBadge}>
                 <Text style={styles.eloDeltaText}>
@@ -759,7 +761,7 @@ export default function CoGanhGameScreen() {
               style={[styles.modalPrimaryBtn, { backgroundColor: theme.colors.primary }]}
               onPress={() => handleRestartMatch(mode, aiDifficulty)}
             >
-              <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi ván mới' : 'Tái Đấu Trận Mới'}</Text>
+              <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi tiếp' : 'Tái Đấu Trận Mới'}</Text>
             </TouchableOpacity>
 
             {/* Nút Xem Báo Cáo Phân Tích AI Coach */}
@@ -794,7 +796,7 @@ export default function CoGanhGameScreen() {
                 else setShowLobby(true);
               }}
             >
-              <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>{isOnlineMode ? 'Rời phòng' : 'Đổi Chế Độ & Xem Luật'}</Text>
+              <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>{isOnlineMode ? 'Thoát trận' : 'Thoát về sảnh'}</Text>
             </TouchableOpacity>
           </View>
         </View>

@@ -23,6 +23,7 @@ import { ChatButton } from '../../components/common/ChatButton';
 import { PenaltyWheelModal } from '../../components/common/PenaltyWheelModal';
 import { MatchDepartureDialog } from '../../components/common/MatchDepartureDialog';
 import { RematchButton, RematchDialog } from '../../components/common/RematchDialog';
+import { PostMatchChoiceHint } from '../../components/common/PostMatchChoiceHint';
 import { SmartAICoachBar } from '../../components/common/SmartAICoachBar';
 import { SmartMatchReviewModal } from '../../components/common/SmartMatchReviewModal';
 import { getRankTier } from '../../services/rankService';
@@ -894,6 +895,7 @@ export default function CoTuongGameScreen() {
                 : 'Hai bên bất phân thắng bại theo luật hòa 60 nước không ăn quân.'}
             </Text>
 
+            {isOnlineMode && <PostMatchChoiceHint />}
             {eloDelta !== null && (
               <View style={styles.eloDeltaBadge}>
                 <Text style={styles.eloDeltaText}>
@@ -907,7 +909,7 @@ export default function CoTuongGameScreen() {
               onPress={() => handleRestartMatch(mode, aiDifficulty)}
             >
               <Text style={styles.modalBtnText}>
-                {isOnlineMode ? 'Mời chơi ván mới' : 'Tái Đấu Trận Mới'}
+                {isOnlineMode ? 'Mời chơi tiếp' : 'Tái Đấu Trận Mới'}
               </Text>
             </TouchableOpacity>
 
@@ -948,7 +950,7 @@ export default function CoTuongGameScreen() {
               }}
             >
               <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>
-                {isOnlineMode ? 'Rời phòng' : 'Đổi Chế Độ & Xem Luật'}
+                {isOnlineMode ? 'Thoát trận' : 'Thoát về sảnh'}
               </Text>
             </TouchableOpacity>
           </View>

@@ -2,6 +2,7 @@ import { useMatchRoom } from '../../utils/useMatchRoom';
 import { MatchDepartureDialog } from '../../components/common/MatchDepartureDialog';
 import { useRematch } from '../../utils/useRematch';
 import { RematchButton, RematchDialog } from '../../components/common/RematchDialog';
+import { PostMatchChoiceHint } from '../../components/common/PostMatchChoiceHint';
 /**
  * @file index.tsx (battleship)
  * @summary Màn hình trận chiến Bắn Thuyền (Hải Chiến / Battleship)
@@ -893,6 +894,7 @@ export default function BattleshipGameScreen() {
                 : 'Trận đấu kết thúc!'}
             </Text>
 
+            {isOnlineMode && <PostMatchChoiceHint />}
             {eloDelta !== null && (
               <View style={styles.eloDeltaBadge}>
                 <Text style={styles.eloDeltaText}>
@@ -905,13 +907,13 @@ export default function BattleshipGameScreen() {
               style={[styles.modalPrimaryBtn, { backgroundColor: theme.colors.primary }]}
               onPress={() => handleRestartMatch()}
             >
-              <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi ván mới' : 'Tái Đấu Hải Chiến'}</Text>
+              <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi tiếp' : 'Tái Đấu Hải Chiến'}</Text>
             </TouchableOpacity>
             {isOnlineMode && (
               <TouchableOpacity accessibilityRole="button"
                 style={{ alignItems: 'center', justifyContent: 'center', minHeight: 44 }}
                 onPress={room.leave}>
-                <Text style={{ color: theme.colors.text }}>Rời phòng</Text>
+                <Text style={{ color: theme.colors.text }}>Thoát trận</Text>
               </TouchableOpacity>
             )}
 
@@ -933,7 +935,7 @@ export default function BattleshipGameScreen() {
                   setShowLobby(true);
                 }}
               >
-                <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>Đổi Chế Độ & Xem Luật</Text>
+                <Text style={[styles.modalSecondaryBtnText, { color: theme.colors.text }]}>Thoát về sảnh</Text>
               </TouchableOpacity>
             )}
           </View>

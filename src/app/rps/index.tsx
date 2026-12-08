@@ -2,6 +2,7 @@ import { useMatchRoom } from '../../utils/useMatchRoom';
 import { MatchDepartureDialog } from '../../components/common/MatchDepartureDialog';
 import { useRematch } from '../../utils/useRematch';
 import { RematchButton, RematchDialog } from '../../components/common/RematchDialog';
+import { PostMatchChoiceHint } from '../../components/common/PostMatchChoiceHint';
 /**
  * @file index.tsx (rps)
  * @summary Màn hình thi đấu Kéo Búa Bao (Oẳn Tù Tì Plus)
@@ -505,6 +506,7 @@ export default function RPSGameScreen() {
                 : `${gameState.champion?.name} đã đủ số hiệp thắng.`}
             </Text>
 
+            {isOnlineMode && <PostMatchChoiceHint />}
             {eloDelta !== null && (
               <View style={styles.eloDeltaBadge}>
                 <Text style={styles.eloDeltaText}>
@@ -517,13 +519,33 @@ export default function RPSGameScreen() {
               style={[styles.modalPrimaryBtn, { backgroundColor: theme.colors.primary }]}
               onPress={() => handleRestartGame()}
             >
-              <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi ván mới' : 'Tái Đấu Trận Khác'}</Text>
+              <Text style={styles.modalBtnText}>{isOnlineMode ? 'Mời chơi tiếp' : 'Tái Đấu Trận Khác'}</Text>
             </TouchableOpacity>
             {isOnlineMode && (
               <TouchableOpacity accessibilityRole="button"
                 style={{ alignItems: 'center', justifyContent: 'center', minHeight: 44 }}
                 onPress={room.leave}>
-                <Text style={{ color: theme.colors.text }}>Rời phòng</Text>
+                <Text style={{ color: theme.colors.text }}>Thoát trận</Text>
+              </TouchableOpacity>
+            )}
+            {!isOnlineMode && (
+              <TouchableOpacity
+                accessibilityRole="button"
+                style={{
+                  borderColor: theme.colors.border,
+                  borderWidth: 1,
+                  borderRadius: 12,
+                  minHeight: 44,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  marginTop: 8,
+                }}
+                onPress={() => {
+                  setShowGameOverModal(false);
+                  setShowLobby(true);
+                }}
+              >
+                <Text style={{ color: theme.colors.text, fontWeight: '700' }}>Thoát về sảnh</Text>
               </TouchableOpacity>
             )}
           </View>
