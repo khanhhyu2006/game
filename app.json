@@ -4,9 +4,7 @@
     "slug": "NHANGIAN_NKH",
     "scheme": "dangianhub",
     "version": "1.0.0",
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "runtimeVersion": "1.0.0",
     "updates": {
       "url": "https://u.expo.dev/f60f25b7-da5e-4c58-bef2-fdf021d5fa50",
       "checkAutomatically": "ON_LOAD",
