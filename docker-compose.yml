@@ -1,0 +1,19 @@
+services:
+  apk-builder:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nhangian-nkh:latest
+    container_name: nhangian-nkh-apk-builder
+    volumes:
+      - ./dist:/dist
+
+  lan-server:
+    image: nhangian-nkh:latest
+    container_name: nhangian-nkh-lan-server
+    working_dir: /app
+    command: ["node", "scripts/lan-server.mjs"]
+    ports:
+      - "8787:8787"
+    profiles:
+      - lan

@@ -1,0 +1,14 @@
+node_modules
+.expo
+dist
+.claude
+.agents
+android/.gradle
+android/.kotlin
+android/build
+android/app/build
+android/app/.cxx
+android/local.properties
+*.apk
+*.log
+.git
