@@ -8,7 +8,7 @@
       "policy": "appVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/REPLACE_WITH_EAS_PROJECT_ID",
+      "url": "https://u.expo.dev/f60f25b7-da5e-4c58-bef2-fdf021d5fa50",
       "checkAutomatically": "ON_LOAD",
       "fallbackToCacheTimeout": 0
     },
@@ -69,6 +69,17 @@
         }
       ],
       "expo-asset"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "f60f25b7-da5e-4c58-bef2-fdf021d5fa50"
+      }
+    },
+    "owner": "nguyenhuy132"
   }
 }
